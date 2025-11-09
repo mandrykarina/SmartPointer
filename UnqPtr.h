@@ -43,7 +43,7 @@ public:
     T *operator->() const { return ptr; }
     T *get() const { return ptr; }
 
-    // Освобождение владения
+    // Отдает указатель и "забывает" о нем.
     T *release()
     {
         T *temp = ptr;
@@ -51,7 +51,7 @@ public:
         return temp;
     }
 
-    // Сброс указателя
+    // Удаляет старый объект и берет новый.
     void reset(T *p = nullptr)
     {
         delete ptr;

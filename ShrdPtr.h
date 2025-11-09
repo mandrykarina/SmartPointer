@@ -8,6 +8,7 @@ private:
     T *ptr;
     int *ref_count;
 
+    // уменьшение счетчика
     void cleanup()
     {
         if (ref_count)
@@ -57,7 +58,7 @@ public:
         return *this;
     }
 
-    // Оператор присваивания перемещением
+    // Оператор присваивания перемещением - передаем один ShrdPtr другому без копирования
     ShrdPtr &operator=(ShrdPtr &&other) noexcept
     {
         if (this != &other)
@@ -88,7 +89,7 @@ public:
     // Проверка на валидность
     explicit operator bool() const { return ptr != nullptr; }
 
-    // Сброс указателя
+    // Сброс указателя и взять новый
     void reset(T *p = nullptr)
     {
         cleanup();

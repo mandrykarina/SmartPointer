@@ -9,12 +9,12 @@
 
 void printTestStep(const std::string &step)
 {
-    std::cout << "  ↳ " << step << std::endl;
+    std::cout << step << std::endl;
 }
 
 void printTestAction(const std::string &action)
 {
-    std::cout << "    → " << action << std::endl;
+    std::cout << action << std::endl;
 }
 
 std::string pointerToString(const void *ptr)
@@ -26,32 +26,9 @@ std::string pointerToString(const void *ptr)
     return "указатель";
 }
 
-void testSequence()
-{
-    std::cout << "=== ТЕСТИРОВАНИЕ БАЗОВОГО КЛАССА Sequence ===" << std::endl;
-
-    std::cout << "1. Создание Sequence размера 5:" << std::endl;
-    Sequence seq(5);
-    printTestStep("Создан объект Sequence с массивом [1, 2, 3, 4, 5]");
-
-    std::cout << "2. Проверка базовых методов:" << std::endl;
-    printTestAction("seq.getSize() = " + std::to_string(seq.getSize()));
-    printTestAction("seq.getValue(0) = " + std::to_string(seq.getValue(0)));
-    printTestAction("seq.getValue(4) = " + std::to_string(seq.getValue(4)));
-    printTestAction("seq.sum() = " + std::to_string(seq.sum()));
-
-    std::cout << "3. Тест модификации данных:" << std::endl;
-    printTestAction("До: seq.getValue(0) = " + std::to_string(seq.getValue(0)));
-    seq.setValue(0, 100);
-    printTestAction("После seq.setValue(0, 100): seq.getValue(0) = " + std::to_string(seq.getValue(0)));
-
-    std::cout << "✓ Все операции Sequence работают корректно" << std::endl
-              << std::endl;
-}
-
 void testUnqPtr()
 {
-    std::cout << "=== ТЕСТИРОВАНИЕ UnqPtr (уникальный указатель) ===" << std::endl;
+    std::cout << " ТЕСТИРОВАНИЕ UnqPtr (уникальный указатель)" << std::endl;
 
     std::cout << "1. Создание UnqPtr с числом 42:" << std::endl;
     UnqPtr<int> ptr1(new int(42));
@@ -84,14 +61,11 @@ void testUnqPtr()
     printTestAction("После ptr3.reset(new int(200)): *ptr3 = " + std::to_string(*ptr3));
 
     delete raw_ptr;
-
-    std::cout << "✓ UnqPtr: уникальное владение, перемещение, release/reset работают" << std::endl
-              << std::endl;
 }
 
 void testShrdPtr()
 {
-    std::cout << "=== ТЕСТИРОВАНИЕ ShrdPtr (разделяемый указатель) ===" << std::endl;
+    std::cout << " ТЕСТИРОВАНИЕ ShrdPtr " << std::endl;
 
     std::cout << "1. Создание ShrdPtr с числом 42:" << std::endl;
     ShrdPtr<int> ptr1(new int(42));
@@ -131,14 +105,11 @@ void testShrdPtr()
     printTestAction("  ptr5.use_count() = " + std::to_string(ptr5.use_count()));
     std::string ptr4_state = "  ptr4.get() = " + pointerToString(ptr4.get());
     printTestAction(ptr4_state);
-
-    std::cout << "✓ ShrdPtr: подсчет ссылок, копирование, перемещение работают" << std::endl
-              << std::endl;
 }
 
 void testUnqSequence()
 {
-    std::cout << "=== ТЕСТИРОВАНИЕ UnqSequence ===" << std::endl;
+    std::cout << " ТЕСТИРОВАНИЕ UnqSequence " << std::endl;
 
     std::cout << "1. Создание UnqSequence размера 5:" << std::endl;
     UnqSequence seq1(5);
@@ -157,14 +128,11 @@ void testUnqSequence()
     printTestAction("После UnqSequence seq2 = std::move(seq1):");
     printTestAction("  seq2.sum() = " + std::to_string(seq2.sum()));
     printTestAction("  seq2.getSize() = " + std::to_string(seq2.getSize()));
-
-    std::cout << "✓ UnqSequence: автоматическое управление памятью Sequence" << std::endl
-              << std::endl;
 }
 
 void testShrdSequence()
 {
-    std::cout << "=== ТЕСТИРОВАНИЕ ShrdSequence ===" << std::endl;
+    std::cout << "ТЕСТИРОВАНИЕ ShrdSequence" << std::endl;
 
     std::cout << "1. Создание ShrdSequence размера 5:" << std::endl;
     ShrdSequence seq1(5);
@@ -198,14 +166,11 @@ void testShrdSequence()
     }
     printTestAction("После выхода из scope:");
     printTestAction("  Счетчик ссылок: " + std::to_string(seq1.use_count()));
-
-    std::cout << "✓ ShrdSequence: разделяемое владение, подсчет ссылок работает" << std::endl
-              << std::endl;
 }
 
 void testIntegration()
 {
-    std::cout << "=== ИНТЕГРАЦИОННОЕ ТЕСТИРОВАНИЕ ===" << std::endl;
+    std::cout << " ИНТЕГРАЦИОННОЕ ТЕСТИРОВАНИЕ" << std::endl;
 
     std::cout << "1. Сравнение UnqSequence и ShrdSequence:" << std::endl;
     UnqSequence unqSeq(10);
@@ -245,67 +210,17 @@ void testIntegration()
     printTestAction("  shrdSequences[0].getValue(0) = " + std::to_string(shrdSequences[0].getValue(0)));
     printTestAction("  shrdSequences[4].getValue(0) = " + std::to_string(shrdSequences[4].getValue(0)));
     printTestAction("  Все копии видят изменения!");
-
-    std::cout << "✓ Интеграционные тесты пройдены: умные указатели работают корректно" << std::endl
-              << std::endl;
-}
-
-void demonstrateMemorySafety()
-{
-    std::cout << "=== ДЕМОНСТРАЦИЯ БЕЗОПАСНОСТИ ПАМЯТИ ===" << std::endl;
-
-    std::cout << "1. UnqPtr автоматически освобождает память:" << std::endl;
-    {
-        UnqPtr<int> safePtr(new int(1234));
-        printTestAction("Создан UnqPtr с числом " + std::to_string(*safePtr));
-        printTestAction("Память будет автоматически освобождена при выходе из scope");
-    }
-    printTestStep("UnqPtr уничтожен, память освобождена");
-
-    std::cout << "2. ShrdPtr с несколькими владельцами:" << std::endl;
-    ShrdPtr<int> shared1(new int(5678));
-    printTestAction("Создан ShrdPtr shared1, use_count = " + std::to_string(shared1.use_count()));
-
-    {
-        ShrdPtr<int> shared2 = shared1;
-        ShrdPtr<int> shared3 = shared2;
-        printTestAction("Внутри scope: созданы shared2 и shared3");
-        printTestAction("Текущий use_count = " + std::to_string(shared1.use_count()));
-    }
-    printTestAction("После выхода из scope: use_count = " + std::to_string(shared1.use_count()));
-    printTestStep("Память не освобождена, так как shared1 все еще владеет объектом");
-
-    std::cout << "3. Последовательность создания и удаления:" << std::endl;
-    printTestAction("Создание UnqSequence...");
-    UnqSequence *dynamicSeq = new UnqSequence(5);
-    printTestAction("UnqSequence создан в куче");
-    printTestAction("Удаление UnqSequence...");
-    delete dynamicSeq;
-    printTestAction("UnqSequence удален, память освобождена");
-
-    std::cout << "✓ Безопасность памяти гарантирована" << std::endl
-              << std::endl;
 }
 
 int main()
 {
     std::cout << "ЗАПУСК ДЕТАЛИЗИРОВАННЫХ ФУНКЦИОНАЛЬНЫХ ТЕСТОВ" << std::endl;
-    std::cout << "=============================================" << std::endl
-              << std::endl;
 
-    testSequence();
     testUnqPtr();
     testShrdPtr();
     testUnqSequence();
     testShrdSequence();
     testIntegration();
-    demonstrateMemorySafety();
-
-    std::cout << "=============================================" << std::endl;
-    std::cout << "ВСЕ ТЕСТЫ УСПЕШНО ЗАВЕРШЕНЫ!" << std::endl;
-    std::cout << "Умные указатели работают корректно" << std::endl;
-    std::cout << "Память управляется автоматически" << std::endl;
-    std::cout << "Все функции демонстрируют ожидаемое поведение" << std::endl;
 
     return 0;
 }

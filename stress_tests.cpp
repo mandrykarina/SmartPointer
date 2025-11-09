@@ -53,11 +53,10 @@ public:
         size_t final_memory = MemoryMonitor::getCurrentMemoryKB();
         auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time);
 
-        std::cout << "┌─ " << test_name << std::endl;
-        std::cout << "│  Время:  " << std::setw(6) << duration.count() << " мс" << std::endl;
-        std::cout << "│  Память: " << std::setw(6) << (final_memory - initial_memory) << " KB" << std::endl;
-        std::cout << "└──────────────────────────" << std::endl;
-    }
+        std::cout << test_name << std::endl;
+        std::cout << " Время:  " << std::setw(6) << duration.count() << " мс" << std::endl;
+        std::cout << " Память: " << std::setw(6) << (final_memory - initial_memory) << " KB" << std::endl;
+        }
 };
 
 void printComparisonHeader()
@@ -309,7 +308,6 @@ void testRealWorldScenario()
 int main()
 {
     std::cout << "НАГРУЗОЧНЫЕ ТЕСТЫ: СРАВНЕНИЕ УМНЫХ УКАЗАТЕЛЕЙ" << std::endl;
-    std::cout << "=============================================" << std::endl;
 
     testObjectCreationDestruction();
     testCopyMoveOperations();
